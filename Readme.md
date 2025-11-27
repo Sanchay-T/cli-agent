@@ -40,6 +40,17 @@ npx ob1 -m "Refactor utils" -k 2 --dry
 
 Use `--repo` to target a different repository and `--base` to override the base branch. Additional optional flags include `--agents`, `--allow-dirty`, `--timeout-ms`, and `--work-root`.
 
+## Sample UI Artifact
+
+The repository now ships with a standalone `logout.html` page that demonstrates what a polished sign-out confirmation screen looks like. Open it directly in a browser or serve the root directory with `npx serve .` (or `python -m http.server`) to preview the experience:
+
+- Clears mock auth tokens from `localStorage`, `sessionStorage`, and cookies
+- Shows session metadata and a short audit trail
+- Provides actions to return to the login screen, switch accounts, or contact support
+- Auto-redirects to `login.html` after a short countdown so flows can chain naturally
+
+Use it as a visual asset when demoing multi-agent runs that implement authentication features (for example, prompts like `Add a login page` followed by `Add a logout page`).
+
 ## MCP Integration
 
 - Shared server manifest lives in `config/mcp.config.json`. Populate `${env:VAR}` placeholders via `.env` (see `.env.example`).
