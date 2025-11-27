@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signed Out · ob1 Sample Workspace</title>
+    <meta
+      name="description"
+      content="Logout confirmation screen that clears session data and guides the user back to login."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="logout.css" />
+  </head>
+  <body>
+    <main class="logout-shell">
+      <section class="logout-card" aria-live="polite">
+        <header class="logout-header">
+          <div class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="presentation">
+              <defs>
+                <linearGradient id="logout-check" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop stop-color="#7f5dff" offset="0%" />
+                  <stop stop-color="#33b1ff" offset="100%" />
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="23" fill="none" stroke="url(#logout-check)" stroke-width="2" />
+              <path
+                d="M17 24.5l4.5 4.5L31 19"
+                fill="none"
+                stroke="url(#logout-check)"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <p class="eyebrow">Session closed securely</p>
+          <h1>You have been logged out</h1>
+          <p class="subtitle">
+            All workspace tokens have been revoked. You can sign in again or switch to another account at any
+            time. Redirecting in <span data-countdown>10</span> seconds.
+          </p>
+        </header>
+
+        <section class="info-grid" aria-label="Session details">
+          <article>
+            <h2>Next steps</h2>
+            <ul>
+              <li>Return to the login screen to start a new session.</li>
+              <li>Switch accounts if you need to access a different workspace.</li>
+              <li>Contact support if this logout was unexpected.</li>
+            </ul>
+          </article>
+          <article>
+            <h2>Session metadata</h2>
+            <dl>
+              <div>
+                <dt>Session ID</dt>
+                <dd data-session-id>—</dd>
+              </div>
+              <div>
+                <dt>Signed out</dt>
+                <dd data-signed-out-at>—</dd>
+              </div>
+              <div>
+                <dt>Device</dt>
+                <dd data-device-info>—</dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="audit" aria-label="Security log">
+          <div class="audit-header">
+            <h2>Security audit trail</h2>
+            <span class="pill">Auto-generated</span>
+          </div>
+          <ol class="audit-list" data-audit-log>
+            <li>Collecting logout activity…</li>
+          </ol>
+        </section>
+
+        <section class="actions" aria-label="Available actions">
+          <button class="primary" data-login>Return to login</button>
+          <button class="secondary" data-switch>Switch account</button>
+          <button class="ghost" data-support>Contact support</button>
+        </section>
+      </section>
+    </main>
+
+    <footer class="logout-footer">
+      <p>
+        Need help? Email <a href="mailto:support@example.com">support@example.com</a> or visit the
+        <a href="https://github.com/">status page</a> for live updates.
+      </p>
+    </footer>
+
+    <script type="module" src="logout.js"></script>
+  </body>
+</html>
